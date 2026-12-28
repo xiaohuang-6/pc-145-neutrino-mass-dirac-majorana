@@ -1,0 +1,235 @@
+{
+  "BL_anomaly_cancellation": {
+    "SM_only_no_nuR": {
+      "SU2_2_X": 0,
+      "SU3_2_X": 0,
+      "U1Y_2_X": 0,
+      "U1Y_X_2": 0,
+      "X_3": -3,
+      "grav_2_X": -3
+    },
+    "exotic_chiral_4_4_minus5": {
+      "SU2_2_X": 0,
+      "SU3_2_X": 0,
+      "U1Y_2_X": 0,
+      "U1Y_X_2": 0,
+      "X_3": 0,
+      "grav_2_X": 0
+    },
+    "minimal_2_nuR_BL_minus1": {
+      "SU2_2_X": 0,
+      "SU3_2_X": 0,
+      "U1Y_2_X": 0,
+      "U1Y_X_2": 0,
+      "X_3": -1,
+      "grav_2_X": -1
+    },
+    "standard_3_nuR_BL_minus1": {
+      "SU2_2_X": 0,
+      "SU3_2_X": 0,
+      "U1Y_2_X": 0,
+      "U1Y_X_2": 0,
+      "X_3": 0,
+      "grav_2_X": 0
+    },
+    "unique_equal_charge_solution": {
+      "Q_BL_nuR": -1,
+      "Q_BL_nuRc": 1,
+      "n_R": 3
+    }
+  },
+  "arb_em_and_confusion_bounds": {
+    "confusion_table_m3_NO_min": [
+      {
+        "E_eV": "1",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[0.00063 +/- 7.01e-6]",
+          "dps": 80,
+          "hi": 0.0006300000008389502,
+          "lo": 0.0006229902198805943,
+          "mid": 0.0006264951103597722,
+          "rad": 3.5048904791780107e-06
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-3.20 +/- 5.52e-3]",
+          "dps": 80,
+          "hi": -3.200659431517124,
+          "lo": -3.205518789589405,
+          "mid": -3.2030891105532646,
+          "rad": 0.002429679036140442
+        },
+        "scale": "1 eV (CnuB/endpoint)"
+      },
+      {
+        "E_eV": "1e6",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[6.3e-16 +/- 7.01e-18]",
+          "dps": 80,
+          "hi": 6.300000008442135e-16,
+          "lo": 6.229902198753311e-16,
+          "mid": 6.264951103597724e-16,
+          "rad": 3.504890484441222e-18
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-15.20 +/- 5.52e-3]",
+          "dps": 80,
+          "hi": -15.200659334659576,
+          "lo": -15.205518871545792,
+          "mid": -15.203089103102684,
+          "rad": 0.002429768443107605
+        },
+        "scale": "1 MeV (reactor/solar)"
+      },
+      {
+        "E_eV": "1e9",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[6.3e-22 +/- 7.01e-24]",
+          "dps": 80,
+          "hi": 6.300000008480899e-22,
+          "lo": 6.229902198714547e-22,
+          "mid": 6.2649511035977225e-22,
+          "rad": 3.50489048831768e-24
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-21.20 +/- 5.52e-3]",
+          "dps": 80,
+          "hi": -21.200659304857254,
+          "lo": -21.205518901348114,
+          "mid": -21.203089103102684,
+          "rad": 0.0024297982454299927
+        },
+        "scale": "1 GeV (LBL/accelerator)"
+      },
+      {
+        "E_eV": "91.188e9",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[7.5e-26 +/- 7.65e-28]",
+          "dps": 80,
+          "hi": 7.576439662244e-26,
+          "lo": 7.492139372635796e-26,
+          "mid": 7.534289517439899e-26,
+          "rad": 4.215014480410278e-28
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-25.12 +/- 5.40e-3]",
+          "dps": 80,
+          "hi": -25.12053468823433,
+          "lo": -25.12539428472519,
+          "mid": -25.12296448647976,
+          "rad": 0.0024297982454299927
+        },
+        "scale": "91.188 GeV (Z-pole)"
+      },
+      {
+        "E_eV": "1e12",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[6.3e-28 +/- 7.01e-30]",
+          "dps": 80,
+          "hi": 6.30000000844671e-28,
+          "lo": 6.229902198748736e-28,
+          "mid": 6.264951103597723e-28,
+          "rad": 3.504890484898774e-30
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-27.20 +/- 5.52e-3]",
+          "dps": 80,
+          "hi": -27.200659304857254,
+          "lo": -27.205518931150436,
+          "mid": -27.203089118003845,
+          "rad": 0.0024298131465911865
+        },
+        "scale": "1 TeV (LHC/collider)"
+      },
+      {
+        "E_eV": "1e15",
+        "P_wrong_helicity_m3": {
+          "arb_str": "[6.3e-34 +/- 7.01e-36]",
+          "dps": 80,
+          "hi": 6.30000000849044e-34,
+          "lo": 6.229902198705006e-34,
+          "mid": 6.2649511035977234e-34,
+          "rad": 3.504890489271718e-36
+        },
+        "log10_P_wrong": {
+          "arb_str": "[-33.20 +/- 5.52e-3]",
+          "dps": 80,
+          "hi": -33.20065921545029,
+          "lo": -33.205519020557404,
+          "mid": -33.203089118003845,
+          "rad": 0.0024299025535583496
+        },
+        "scale": "1 PeV (astrophysical)"
+      }
+    ],
+    "fujikawa_shrock_coeff_muB_per_eV": {
+      "arb_str": "[3.20263e-19 +/- 6.52e-25]",
+      "dps": 80,
+      "hi": 3.2026267987007354e-19,
+      "lo": 3.202623482708143e-19,
+      "mid": 3.202625140704439e-19,
+      "rad": 1.6579962961573138e-25
+    },
+    "majorana_mtau2_over_v2_suppression": {
+      "arb_str": "[5.208e-5 +/- 8.22e-9]",
+      "dps": 80,
+      "hi": 5.208821046427253e-05,
+      "lo": 5.2077603908153014e-05,
+      "mid": 5.208290718621277e-05,
+      "rad": 5.303278059760723e-09
+    },
+    "mu_FS_at_0p45eV_muB": {
+      "arb_str": "[1.44118e-19 +/- 2.06e-25]",
+      "dps": 80,
+      "hi": 1.4411820594153346e-19,
+      "lo": 1.4411805672186609e-19,
+      "mid": 1.4411813133169978e-19,
+      "rad": 7.460983369782063e-26
+    },
+    "mu_FS_at_m3_NO_min_muB": {
+      "arb_str": "[1.60e-20 +/- 7.71e-23]",
+      "dps": 80,
+      "hi": 1.6077058944874872e-20,
+      "lo": 1.5987475804927193e-20,
+      "mid": 1.603226737490103e-20,
+      "rad": 4.479156997384063e-23
+    },
+    "mu_nat_dim_scaling_1TeV_m3_muB": {
+      "arb_str": "[8.8e-17 +/- 3.48e-19]",
+      "dps": 80,
+      "hi": 8.834761083030143e-17,
+      "lo": 8.785541944326806e-17,
+      "mid": 8.810151513678475e-17,
+      "rad": 2.460956935166909e-19
+    },
+    "z_invisible_width_shift_3_m3_over_MZ_sq": {
+      "arb_str": "[9e-25 +/- 9.22e-27]",
+      "dps": 80,
+      "hi": 9.09212650727146e-25,
+      "lo": 8.99017057896589e-25,
+      "mid": 9.041148543118676e-25,
+      "rad": 5.097796415278556e-27
+    }
+  },
+  "confusion_theorem_and_z_decay": {
+    "CnuB_NR_limit_beta0": 2,
+    "CnuB_UR_limit_beta1": 1,
+    "CnuB_rate_ratio_M_over_D": "2/(b_vel + 1)",
+    "Gamma_Z_M_over_D_exact": "(4*x - 1)/(x - 1)",
+    "Gamma_Z_M_over_D_series": "-3*x**2 - 3*x + 1",
+    "P_wrong_helicity_series": "u_r**4/16 + u_r**2/4",
+    "S_D_over_E2_exact": "8 - 8*x",
+    "S_M_eff_over_E2_exact": "8 - 32*x"
+  },
+  "dps": 80,
+  "majorana_bilinears": {
+    "axial_anapole_diagonal_allowed": true,
+    "electric_dipole_diagonal_vanishes": true,
+    "grassmann_rule": "psi_i^T K psi_j = -psi_j^T K^T psi_i (so K^T=+K implies flavor-antisymmetric -> vanishes for i=j)",
+    "magnetic_dipole_diagonal_vanishes": true,
+    "pseudoscalar_diagonal_allowed": true,
+    "scalar_diagonal_allowed": true,
+    "transition_dipoles_ij_antisymmetric": true,
+    "vector_charge_diagonal_vanishes": true
+  },
+  "theorem": "T2_dirac_majorana_dichotomy_confusion_dipoles_anomalies"
+}

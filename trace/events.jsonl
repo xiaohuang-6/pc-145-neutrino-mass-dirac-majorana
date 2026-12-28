@@ -1,0 +1,15 @@
+{"event": "collision_check", "problem": "PC-145", "exact_matches_pc145_solution": 0, "exact_matches_pc000145_solution": 0, "status": "clear"}
+{"event": "source_retrieval", "count": 17, "critical_updates": ["arXiv:2606.17132v3 retracted signature -> arXiv:2610.28744v1", "NuFIT 7.0 (Dec 2026, arXiv:2612.27390v1)", "JUNO 207.2d (arXiv:2609.37895v2)", "arXiv:1105.0901v3 Eq. 78 typo fix 9.4e-25 -> 5e-28 eV", "LEGEND-200 ab-initio Bayesian limit 320 meV"]}
+{"event": "bug_fixed", "file": "scripts/prove_theorem_1.py", "detail": "Set M positive=True, fixed eta_ser comment (-11/8), replaced add_error with arb(mid, rad)"}
+{"event": "bug_fixed", "file": "scripts/prove_theorem_2.py", "detail": "Added sp.zeros(4) start to slash(), fixed S_D_x/S_M_x factor 8, u_r series symbol, b_vel sub, exotic nu_R charges [-4,-4,5], replaced add_error"}
+{"event": "bug_fixed", "file": "scripts/prove_theorem_3.py", "detail": "Replaced .abs() with abs(), replaced naive interval squaring with exact monotone endpoint bounds, replaced add_error"}
+{"event": "bug_fixed", "file": "scripts/prove_theorem_4.py", "detail": "Corrected MSSM sphaleron exact note (28/79 vs 2HDM 8/23), fixed u^3 series (-13/12, -7/3), removed artificial nan cutoffs, retained raw 80-dps arb balls for I_FD/K1/K2/ps"}
+{"event": "bug_fixed", "file": "scripts/prove_theorem_5.py", "detail": "Added sp.zeros(4) to slash(), fixed sp.zeros(4,1) vector checks, replaced .abs() with abs(), retained raw 80-dps arb balls for B0 mu-cancellation"}
+{"event": "slurm_run", "job_id": "64087120", "outcome": "cancelled_superseded_by_arxiv_html5"}
+{"event": "slurm_run", "job_id": "64088167", "packed_from": "64087457", "outcome": "failed_T1_M_positivity"}
+{"event": "slurm_run", "job_id": "64088338", "outcome": "T1_pass_failed_T2_slash_sum"}
+{"event": "slurm_run", "job_id": "64088679", "outcome": "T1_T2_pass_failed_T3_abs"}
+{"event": "slurm_run", "job_id": "64088819", "outcome": "T1_T2_pass_failed_T3_interval_wrap"}
+{"event": "slurm_run", "job_id": "64088887", "outcome": "T1_T4_pass_failed_T5_f64_cast"}
+{"event": "slurm_run", "job_id": "64089039", "outcome": "T1_T5_audit_double_run_pass_check_all_caught_T4_f64_cast"}
+{"event": "slurm_run", "job_id": "64089201", "outcome": "ALL_GATES_PASSED", "arb_boxes": 202, "acb_integrals": 13, "tamper_rejected": 28, "double_run_byte_identical": true, "i_fd_rel_err_upper": 1.0054978760860234e-48, "b0_mu_drift_upper": 1.548837769378784e-51, "rc_pythonoptimize_1": 2, "rc_python_o": 2}

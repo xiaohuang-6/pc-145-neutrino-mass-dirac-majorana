@@ -1,0 +1,223 @@
+{
+  "counts": {
+    "checked_by_calculation": 7,
+    "checked_by_calculation_consistent": 7,
+    "manual_reading_only": 10,
+    "total_sources": 17
+  },
+  "internal_ew_checks": {
+    "fujikawa_shrock_matches_3p20e_19_within_1pct": true,
+    "fujikawa_shrock_muB_per_eV": 3.202625140704439e-19,
+    "v_EW_GeV": 246.21965062618256,
+    "v_EW_matches_246p22_GeV": true
+  },
+  "schema": "pc-145-primary-source-audit-v1",
+  "sources": [
+    {
+      "audit_note": "Note tiny systematic ~0.6% offset corresponding to effective g_A ~ 1.267 vs rounded text 'g_A ~ 1.27' (and Table 2 rounding to 3 sig figs).",
+      "citation": "S. Abe et al. (KamLAND-Zen Collaboration), Phys. Rev. Lett. 135, 262501 (2025), rev. 23 Mar 2026",
+      "computed_value": {
+        "implied_gA_from_median_product": 1.2669677612722374,
+        "max_rel_dev_at_gA_1p27": 0.00674967188860779,
+        "table2_rows_checked": 16
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:2406.11438v2",
+      "published_claim": "T1/2 > 3.8e26 yr (90% C.L.); G0nu = 14.54e-15 yr^-1; g_A ~ 1.27; m_bb < 28-122 meV (16 Table 2 entries)",
+      "role": "Primary 136Xe 0nu2beta limit (2.1 ton yr exposure)",
+      "tolerance": 0.015,
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "Important nuance: secondary summaries frequently omit the ab-initio + short-range + Bayesian uncertainty limit m_bb < 320 meV.",
+      "citation": "LEGEND Collaboration, First Results on 0nu2beta with LEGEND-200 (61.0 kg yr), rev. 30 Sep 2025",
+      "computed_value": {
+        "mbb_hi_calc_meV": 201.20373707182893,
+        "mbb_lo_calc_meV": 74.57867225848548,
+        "rel_dev_hi_vs_200": 0.0060186853591446265,
+        "rel_dev_lo_vs_75": 0.005617703220193562
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:2505.10440v4",
+      "published_claim": "T1/2 > 1.9e26 yr (90% C.L., sensitivity 2.8e26 yr); M0nu in [2.35, 6.34]; m_bb < 75-200 meV (phenom); m_bb < 320 meV (ab-initio Bayesian)",
+      "role": "Primary 76Ge 0nu2beta limit",
+      "tolerance": 0.03,
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "Major revision catch: JHEP 2011 published version contained a Mathematica typo inflating delta m_nu by factor ~1880 over v3 Eq. (78).",
+      "citation": "M. Duerr, M. Lindner, A. Merle, JHEP 06 (2011) 091; arXiv:1105.0901v3 (04 Jul 2016)",
+      "computed_value": {
+        "log10_gap_sqrt_dm21_over_v3": 25.23086928397821,
+        "ratio_v3_over_v1": 0.0005319148936170212
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:1105.0901v3",
+      "published_claim": "v1/JHEP 2011 typo: 9.4e-25 eV; v3 Eq. (78) corrected: 5e-28 eV (at Lambda = 100 MeV)",
+      "role": "Quantitative 4-loop Schechter-Valle black-box theorem",
+      "tolerance": "ratio < 1e-3 and gap > 10^25",
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "Two exact catches: (1) factor-of-2 loop ratio MSSM 3/(8 pi <H_u>^2) vs SM 3/(16 pi v_EW^2) = 3/(8 pi v^2); (2) exact linear algebra gives 28/79 for symmetric-phase MSSM with 1 pair (H_u, H_d) and equilibrated gauginos + mu-term (1.9% above the quoted 2HDM value 8/23).",
+      "citation": "S. Davidson, A. Ibarra, Phys. Lett. B 535, 25 (2002); arXiv:hep-ph/0202239v2 (23 Apr 2002)",
+      "computed_value": {
+        "M1_MSSM_thermal_kappa1_with_sneutrino_GeV": 348458787.5,
+        "c_sph_2HDM_computed": 0.34782608695652173,
+        "c_sph_MSSM_exact_equilibrated": 0.35443037974683544,
+        "log10_M1_MSSM_GeV": 8.542151421114887
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:hep-ph/0202239v2",
+      "published_claim": "C = 8/23; |eps_1| < 3 m3 M1 / (8 pi <H_u>^2); thermal M1 > ~1e8 GeV (kappa=1)",
+      "role": "MSSM leptogenesis CP-asymmetry bound & M_1 limit",
+      "tolerance": "exact 8/23 (2HDM) and 1e8 < M1 < 1e9 GeV",
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "Strictly avoid quoting sqrt(14.2)=3.77 sigma as a settled Gaussian discovery; paper title explicitly emphasizes 'robustness or fragility'.",
+      "citation": "I. Esteban et al. (NuFIT 7.0), Dec 2026, www.nu-fit.org (v70.tbl-parameters.pdf & v70.tbl-mixing.pdf)",
+      "computed_value": {
+        "IO_3s_mbb_floor_meV": 16.74204881531645,
+        "dchisq_ATM_IC23": 5.0,
+        "dchisq_ATM_tables": 14.2,
+        "sum_mnu_NO_bf_meV": 58.6907229900646
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:2612.27390v1",
+      "published_claim": "Delta chi^2(IO-NO) = 2.1 (no atm), 5.0 (ATM-IC23), 14.2 (ATM-tables); warns of SK I-VI update (-2 units) & ORCA tension",
+      "role": "Latest global 3-flavor oscillation fit (post-JUNO 207.2d)",
+      "tolerance": "55 < sum_mnu_NO < 65 meV; 15 < IO mbb floor < 22 meV",
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "CRITICAL SOURCE UPDATE: PC-145 lists arXiv:2606.17132 as a source; v3 explicitly supersedes v1's signature and notes Eq. (5) itself contained an error.",
+      "citation": "G. Barenboim, M. Bustamante, Q. Liu, v1 (15 Jun 2026), v3 (10 Nov 2026) [PC-145 listed source \u2014 SUPERSEDED]",
+      "computed_value": {
+        "B0_mu_cancellation_drift_upper_125GeV_to_1PeV": 1.548837769378784e-51,
+        "d_theta_phys_dQ": 0,
+        "d_theta_phys_dmu": 0
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:2606.17132v3",
+      "published_claim": "v3 explicitly retracts the proposed signature: 'the proposed signature of the Majorana nature of neutrinos does not exist' and redirects to arXiv:2610.28744",
+      "role": "PC-145 problem-listed source proposing SHiP + HE astrophysical Dirac/Majorana test",
+      "tolerance": "drift < 1e-40",
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "audit_note": "Independent SymPy + 80-dps Arb/ACB B_0 check confirms exact mu-independence and O(m_nu^2/M_H^2) on-shell sensitivity.",
+      "citation": "G. Barenboim, M. Bustamante, Q. Liu, arXiv:2610.28744v1 (20 Oct 2026)",
+      "computed_value": {
+        "B0_p0_integral_overlaps_exact": true,
+        "abs_B0_onshell_minus_B0_zero_upper": 7.604452406666288e-26
+      },
+      "consistent_within_tolerance": true,
+      "id": "arXiv:2610.28744v1",
+      "published_claim": "Physical mixing is fixed by the on-shell self-energy at p^2 = m_i^2; setting mu=Q requires keeping self-energy logs that cancel RG running",
+      "role": "Superseding analysis proving RG running of neutrino mixing is undetectable",
+      "tolerance": "on-shell minus p^2=0 difference < 1e-20",
+      "verification_mode": "checked_by_calculation"
+    },
+    {
+      "citation": "JUNO Collaboration, arXiv:2609.37895v2 (16 Dec 2026)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2609.37895v2",
+      "published_claim": "207.2 live days, 8,294 IBD candidates; sin^2 theta_12 = 0.3036+/-0.0064, dm2_21 = (7.388+/-0.078)e-5 eV^2, dm2_31 = +2.509(+0.027/-0.025)e-3 eV^2 (NO); one-sided >= 2.1 sigma NO (Bayes factor 10.18 with LBL)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "M. Aker et al. (KATRIN), Science 388, 180-185 (2025)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2406.13516v1",
+      "published_claim": "259 days, 36M electrons; m_nu^2 = -0.14(+0.13/-0.15) eV^2, m_nu < 0.45 eV (90% C.L.); projected final sensitivity < 0.3 eV",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "W. Elbers et al. (DESI DR2), rev. 07 Oct 2025",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2503.14744v3",
+      "published_claim": "LambdaCDM sum m_nu < 0.0642 eV (95%, sigma=0.020 eV), N_eff = 3.23(+0.35/-0.34); w0waCDM relaxes to < 0.163 eV (95%)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "M.-S. Seo, JHEP 12 (2025) 001 (rev. 02 Dec 2025)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2501.02682v2",
+      "published_claim": "Weinberg-operator 'Majorana species scale' bound m_nu ~ (v^2/M_Pl) * (species ratio) and Festina-Lente m_nu >= (g/y_e^2) H",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "FASER/SMNEFT Dirac vs Majorana, JHEP 2601:164 (2026)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2508.00170v1",
+      "published_claim": "Three-body RHN decay spatial/angular distributions X(e+), X(e-), X(e+-e-) at FASER2; forward meson flux systematic 74% (B) / 100% (lighter)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "S. Antusch, S. Centelles Chulia, arXiv:2512.16862v1 (18 Dec 2025)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2512.16862v1",
+      "published_claim": "Gravity-assisted low-scale seesaw where Planck-suppressed operators break residual symmetry G_res to generate light neutrino masses and pseudo-Dirac HNLs",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "M. Czakon, J. Gluza, M. Zralek, Acta Phys. Polon. B 30, 3121 (1999) [PC-145 listed source]",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:hep-ph/9910357v3",
+      "published_claim": "Dirac-Majorana confusion discussion and 0nu2beta terrestrial prospects (abstract/metadata opened; PDF saved in scratch)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "P. Huber et al., Snowmass Neutrino Frontier Report (2022) [PC-145 listed source]",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "arXiv:2211.08641v2",
+      "published_claim": "Strategic summary of neutrino mass origin and 0nu2beta roadmap (abstract/metadata opened)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "PDG 2026 Review of Particle Physics, rpp2026-rev-neutrino-mixing.pdf (7 Aug 2026)",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "PDG-2026-neutrino-mixing",
+      "published_claim": "Primary EW/neutrino constants cross-reference (PDF downloaded directly from pdg.lbl.gov; Last-Modified 07 Aug 2026)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    },
+    {
+      "citation": "U.S. NSAC 2024 Long Range Plan PDF (nuclearsciencefuture.org, 35.8 MB) [PC-145 listed source]",
+      "computed_value": null,
+      "consistent_within_tolerance": null,
+      "id": "2024-NSAC-LRP",
+      "published_claim": "HTTP 200 header verified; strategic U.S. ton-scale 0nu2beta policy document (not parsed numerically due to policy scope and 35.8 MB size)",
+      "role": "Primary/strategic source",
+      "tolerance": null,
+      "verification_mode": "manual_reading_only"
+    }
+  ]
+}

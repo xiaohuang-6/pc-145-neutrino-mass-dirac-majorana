@@ -1,0 +1,168 @@
+{
+  "arb_B0_cancellation": {
+    "B0_offshell_50GeV_at_mu_mH": {
+      "arb_str": "[1.04766978009501016453688227583 +/- 4.10e-30]",
+      "dps": 80,
+      "hi": 1.0476697800950103,
+      "lo": 1.04766978009501,
+      "mid": 1.0476697800950103,
+      "rad": 2.220446049250313e-16
+    },
+    "B0_p0_exact_closed_form": {
+      "arb_str": "[0.967546441413030689263369511182 +/- 6.84e-32]",
+      "dps": 80,
+      "hi": 0.9675464414130307,
+      "lo": 0.9675464414130306,
+      "mid": 0.9675464414130306,
+      "rad": 1.1102230246251565e-16
+    },
+    "B0_p0_integral_overlaps_exact": true,
+    "M_N_GeV": 10.0,
+    "M_h_GeV": 125.2,
+    "abs_B0_onshell_minus_B0_zero_upper": 7.604452406666288e-26,
+    "m_nu_GeV": 5e-11,
+    "max_mu_cancellation_drift_upper": 1.548837769378784e-51,
+    "note": "The on-shell neutrino leg is fixed at p^2 = m_nu^2, NOT p^2 = Q^2. Changing mu from m_H (125.2 GeV) to 1 PeV leaves B0_fin + MSbar_run invariant to < 1e-40, whereas dropping B0_fin leaves a spurious shift of 2 ln(1e6/125.2) = 17.97 (times the loop prefactor).",
+    "onshell_mu_sweep": [
+      {
+        "B0_fin_integral": {
+          "analytic": true,
+          "arb_str": "[0.967546441413030689263369587226 +/- 4.56e-31]",
+          "dps": 80,
+          "hi": 0.9675464414130307,
+          "imag_abs_upper": 0.0,
+          "imag_encloses_zero": true,
+          "lo": 0.9675464414130306,
+          "mid": 0.9675464414130306,
+          "rad": 1.1102230246251565e-16
+        },
+        "invariant_sum_B0_plus_run": {
+          "arb_str": "[0.967546441413030689263369587226 +/- 4.56e-31]",
+          "dps": 80,
+          "hi": 0.9675464414130307,
+          "lo": 0.9675464414130306,
+          "mid": 0.9675464414130306,
+          "rad": 1.1102230246251565e-16
+        },
+        "msbar_run_minus_ln_mu2_over_mH2": {
+          "arb_str": "[+/- 3.08e-81]",
+          "dps": 80,
+          "hi": 3.0711376846948466e-81,
+          "lo": -3.0711376846948466e-81,
+          "mid": 0.0,
+          "rad": 3.0711376846948466e-81
+        },
+        "mu_GeV": 125.2,
+        "scale_label": "m_H = 125.2 GeV",
+        "spurious_dropped_log_magnitude": {
+          "arb_str": "[+/- 3.08e-81]",
+          "dps": 80,
+          "hi": 3.0711376846948466e-81,
+          "lo": -3.0711376846948466e-81,
+          "mid": 0.0,
+          "rad": 3.0711376846948466e-81
+        }
+      },
+      {
+        "B0_fin_integral": {
+          "analytic": true,
+          "arb_str": "[5.12323208204530849038084212035 +/- 4.25e-30]",
+          "dps": 80,
+          "hi": 5.123232082045309,
+          "imag_abs_upper": 0.0,
+          "imag_encloses_zero": true,
+          "lo": 5.123232082045308,
+          "mid": 5.123232082045309,
+          "rad": 8.881784197001252e-16
+        },
+        "invariant_sum_B0_plus_run": {
+          "arb_str": "[0.967546441413030689263369587226 +/- 4.56e-31]",
+          "dps": 80,
+          "hi": 0.9675464414130307,
+          "lo": 0.9675464414130306,
+          "mid": 0.9675464414130306,
+          "rad": 1.1102230246251565e-16
+        },
+        "msbar_run_minus_ln_mu2_over_mH2": {
+          "arb_str": "[-4.15568564063227780111747253313 +/- 2.22e-30]",
+          "dps": 80,
+          "hi": -4.155685640632277,
+          "lo": -4.155685640632278,
+          "mid": -4.155685640632278,
+          "rad": 8.881784197001252e-16
+        },
+        "mu_GeV": 1000.0,
+        "scale_label": "Q = 1 TeV",
+        "spurious_dropped_log_magnitude": {
+          "arb_str": "[4.15568564063227780111747253313 +/- 2.22e-30]",
+          "dps": 80,
+          "hi": 4.155685640632278,
+          "lo": 4.155685640632277,
+          "mid": 4.155685640632278,
+          "rad": 8.881784197001252e-16
+        }
+      },
+      {
+        "B0_fin_integral": {
+          "analytic": true,
+          "arb_str": "[18.9387426400095825944887908485 +/- 3.96e-29]",
+          "dps": 80,
+          "hi": 18.938742640009583,
+          "imag_abs_upper": 0.0,
+          "imag_encloses_zero": true,
+          "lo": 18.93874264000958,
+          "mid": 18.93874264000958,
+          "rad": 3.552713678800501e-15
+        },
+        "invariant_sum_B0_plus_run": {
+          "arb_str": "[0.967546441413030689263369587226 +/- 4.56e-31]",
+          "dps": 80,
+          "hi": 0.9675464414130307,
+          "lo": 0.9675464414130306,
+          "mid": 0.9675464414130306,
+          "rad": 1.1102230246251565e-16
+        },
+        "msbar_run_minus_ln_mu2_over_mH2": {
+          "arb_str": "[-17.9711961985965519052254212612 +/- 3.40e-29]",
+          "dps": 80,
+          "hi": -17.97119619859655,
+          "lo": -17.971196198596555,
+          "mid": -17.97119619859655,
+          "rad": 3.552713678800501e-15
+        },
+        "mu_GeV": 1000000.0,
+        "scale_label": "Q = 1 PeV",
+        "spurious_dropped_log_magnitude": {
+          "arb_str": "[17.9711961985965519052254212612 +/- 3.40e-29]",
+          "dps": 80,
+          "hi": 17.971196198596555,
+          "lo": 17.97119619859655,
+          "mid": 17.97119619859655,
+          "rad": 3.552713678800501e-15
+        }
+      }
+    ]
+  },
+  "dps": 80,
+  "hnl_decay_angular_asymmetry": {
+    "A_FB_Dirac_as_fn_of_P": "-P/2",
+    "A_FB_Majorana": 0,
+    "M2_Majorana_summed_normalized": "1",
+    "M2_N_to_piplus_lminus_normalized": "-P*c_th + 1",
+    "M2_Nbar_to_piminus_lplus_normalized": "P*c_th + 1",
+    "alpha_D_N_to_pil_or_pi0nu": -1,
+    "alpha_D_Nbar_to_pil_or_pi0nubar": 1,
+    "alpha_M_self_conjugate_or_summed": 0,
+    "note": "Exact massless-lepton/pion 2-body V-A limit; for 3-body SMNEFT decays at FASER (arXiv:2508.00170), alpha_M = 0 persists for self-conjugate final states (e.g. nu e+ e-) while |alpha_D| depends on the operator Lorentz structure (S, V, T).",
+    "spin_up_lminus_vanishes_at_cos_theta_plus1": true
+  },
+  "onshell_mixing_cancellation": {
+    "audit_conclusion_2606_17132": "Superseding paper arXiv:2610.28744 shows the high-energy shift claimed in arXiv:2606.17132v1 does not exist because the neutrino mixing matrix is fixed on-shell at p^2 = m_i^2, and setting mu = Q requires keeping the self-energy log that exactly cancels the RG running.",
+    "d_theta_phys_dQ": 0,
+    "d_theta_phys_dmu": 0,
+    "exact_mu_independence_of_B0_plus_CT": true,
+    "spurious_shift_if_selfenergy_dropped": "log((Q/m1)**beta_th)",
+    "theta_phys_simplified": "F_os + th0"
+  },
+  "theorem": "T5_audit_2606_17132_onshell_cancellation_and_hnl_asymmetry"
+}
