@@ -1,6 +1,6 @@
 # PC-145: Certified Mathematical, EFT, and Phenomenological Analysis of Neutrino Mass Origin and Dirac vs. Majorana Nature
 
-> **Scope notice (strictly honest partial result):** Problem `PC-145` (`PC-000145`) asks what particles or interactions generate light neutrino masses and whether neutrinos are Dirac or Majorana fermions. Neither question has been experimentally resolved as of December 2026. This document separates **proved algebraic/analytic theorems**, **certified 80-dps outward-rounded numerical bounds** (`python-flint 0.9.0` Arb/ACB, IEEE-754 float64 verified containment `mid - rad <= lo <= hi <= mid + rad`), **conditional model benchmarks** (e.g., $\kappa = 0.02$ washout, $g_A \simeq 1.27$, $\Lambda = 1\,\mathrm{TeV}$ naturalness scaling), and **verbatim primary-source empirical results**. We do **not** claim an experimental discovery of Majorana or Dirac nature, nor a resolution of the neutrino mass ordering from $\Delta\chi^2$ alone.
+> **Scope notice (strictly honest partial result):** Problem `PC-145` (`PC-000145`) asks what particles or interactions generate light neutrino masses and whether neutrinos are Dirac or Majorana fermions. Neither question has been experimentally resolved as of December 2026. This document separates **proved algebraic/analytic theorems**, **certified 80-dps outward-rounded numerical bounds** (`python-flint 0.9.0` Arb/ACB, IEEE-754 float64 verified containment `mid - rad <= lo <= hi <= mid + rad`), **illustrative demonstrations** (explicitly Section 5.1's illustration of `arXiv:2610.28744v1`, not a loop-diagram proof or certified audit), **conditional model benchmarks** (e.g., $\kappa = 0.02$ washout, $g_A \simeq 1.27$, $\Lambda = 1\,\mathrm{TeV}$ naturalness bounds), and **verbatim primary-source empirical results**. We do **not** claim an experimental discovery of Majorana or Dirac nature, nor a resolution of the neutrino mass ordering from $\Delta\chi^2$ alone.
 
 ---
 
@@ -82,11 +82,17 @@ For relativistic charged-current production/detection, the wrong-helicity probab
 Conversely, for non-relativistic relic cosmic neutrino background ($\mathrm{C}\nu\mathrm{B}$) capture with equal thermally decoupled populations $n(\nu_{h=-}) = n(\bar{\nu}_{h=+}) = n_0$ (and $n(\nu_R)=0$ in the Dirac case), the ratio is
 $$\frac{\Gamma_M}{\Gamma_D} = \frac{1}{\tfrac{1}{2}(1+\beta)} = \frac{2}{1+\beta} \;\longrightarrow\; \begin{cases} 2 & (\beta \to 0,\text{ non-relativistic}), \\ 1 & (\beta \to 1,\text{ ultra-relativistic}). \end{cases}$$
 
-### 2.3 Electroweak neutrino magnetic moment and dimensional naturalness scaling
+### 2.3 Electroweak neutrino magnetic moment and Bell et al. naturalness bounds
 
 The 1-loop SM Fujikawa–Shrock Dirac neutrino magnetic moment is
 $$\frac{\mu_\nu^D}{\mu_B} = \frac{3 G_F m_e m_\nu}{4\sqrt{2}\pi^2} = 3.20263\times 10^{-19}\left(\frac{m_\nu}{1\,\mathrm{eV}}\right),$$
-giving $1.603\times 10^{-20}\,\mu_B$ at $m_3 = 50.06\,\mathrm{meV}$ and $1.441\times 10^{-19}\,\mu_B$ at the KATRIN 2025 limit $m_\nu = 0.45\,\mathrm{eV}$. Under an illustrative dimensional naturalness scaling for a dim-6 Dirac dipole operator at $\Lambda = 1\,\mathrm{TeV}$ (without claiming the exact full 2-loop RG coefficient), $\mu_\nu^D/\mu_B \sim \frac{2 m_e m_\nu}{\Lambda^2}\frac{4\pi}{\alpha} \approx 8.810\times 10^{-17}$ at $m_3$, while Majorana transition moments suffer an additional chiral Yukawa suppression of order $(m_\tau / v)^2 = 5.208\times 10^{-5}$.
+giving $1.603\times 10^{-20}\,\mu_B$ at $m_3 = 50.06\,\mathrm{meV}$ and $1.441\times 10^{-19}\,\mu_B$ at the KATRIN 2025 limit $m_\nu = 0.45\,\mathrm{eV}$.
+
+For physics above the electroweak scale $\Lambda$, Bell et al. (`arXiv:hep-ph/0504134v4`, *Phys. Rev. Lett.* 95, 151802 (2005)) derive the one-loop quadratic-divergence Dirac naturalness relation (Eq. (3)):
+$$\delta m_\nu \sim \frac{\alpha}{32\pi}\frac{\Lambda^2}{m_e}\frac{\mu_\nu}{\mu_B} \;\Longrightarrow\; \frac{\mu_\nu^D}{\mu_B} \sim \frac{32\pi}{\alpha}\frac{m_e\,\delta m_\nu}{\Lambda^2}.$$
+At $\Lambda = 1\,\mathrm{TeV}$, this yields **`3.524e-16 mu_B`** for $\delta m_\nu = m_3^{\rm NO,min}$ (`50.06 meV`) and **`7.040e-15 mu_B`** for $\delta m_\nu = 1\,\mathrm{eV}$ (matching the paper's $|\mu_\nu| \lesssim 10^{-14}\,\mu_B$ bound; `hep-ph/0606248v2` Eq. (5) uses $\alpha/(16\pi)$, giving half these values: `1.762e-16` at $m_3$ and `3.520e-15` at $1\,\mathrm{eV}$). From the dimension-6 RG-mixing formula (`hep-ph/0504134v4` Eqs. (4)–(5), evaluated with $\sin^2\theta_W = 0.23122(4)$ at $\Lambda = 1\,\mathrm{TeV}$), one obtains `2.060e-15 mu_B` at $m_3$ (`4.116e-14 mu_B` at $1\,\mathrm{eV}$) for $r = C_-/C_+ = 1$ and `1.107e-14 mu_B` at $1\,\mathrm{eV}$ for $r = 0$. (This replaces an earlier un-derived dimensional formula missing a factor of 4 relative to Eq. (3).)
+
+For **Majorana** neutrinos, Bell et al. (`arXiv:hep-ph/0606248v2`, *Phys. Lett. B* 642, 377 (2006)) show the opposite direction from naive expectation: because the transition magnetic moment $[\mu_\nu]_{\alpha\beta}$ is flavor-antisymmetric whereas the mass matrix $[m_\nu]_{\alpha\beta}$ is flavor-symmetric, **the charged-lepton Yukawa suppression applies to the moment's radiative contribution to the mass** $\delta m_\nu / \mu_\nu$ (entering via $R_{\alpha\beta} = |m_\tau^2/(m_\alpha^2 - m_\beta^2)|$, with $R_{\tau e} = 1.000000$, $R_{\tau\mu} = 1.003548$, and $R_{\mu e} = 282.84 \simeq 283$). Consequently, the naturalness upper bound on Majorana transition magnetic moments is **weaker** than in the Dirac case (not further suppressed). Evaluating Table 1 of `hep-ph/0606248v2` at $\Lambda = 1\,\mathrm{TeV}$, $[m_\nu]_{\alpha\beta} = 1\,\mathrm{eV}$ ($\ln(\Lambda^2/M_W^2) = 5.0422$): 1-loop 7D $O_W^-$ gives $\le 1.983\times 10^{-11}\,\mu_B\,R_{\alpha\beta}$; 2-loop 5D $O_W^-$ gives $\le 1\times 10^{-9}\,\mu_B\,R_{\alpha\beta}$; 2-loop 7D $O_B$ gives $\le 1.983\times 10^{-8}\,\mu_B\,R_{\alpha\beta}$; and the most general bound Eq. (23) (2-loop 5D $O_B$) gives $\le 4\times 10^{-9}\,\mu_B\,R_{\alpha\beta}$ (`4.000e-9 mu_B` for $\tau e$, `1.131e-6 mu_B` for $\mu e$; or `2.002e-10` and `5.664e-8 mu_B` at $m_3$) — **`5.682e5×`** weaker ($\tau e$) and **`1.607e8×`** weaker ($\mu e$) than the Dirac Eq. (3) estimate at the same $(\delta m_\nu, \Lambda)$.
 
 ### 2.4 Gauged $U(1)_{B-L}$ anomaly cancellation
 
@@ -170,21 +176,21 @@ All 10 integrals in `results_t4.json` pass `analytic=True` and `imag_encloses_ze
 
 ---
 
-## 5. Theorem 5 — On-Shell Self-Energy Audit of `arXiv:2606.17132v3` (vs. `arXiv:2610.28744v1`) and HNL Decay Angular Asymmetry
+## 5. Theorem 5 — Illustration of `arXiv:2610.28744v1` (Superseding Retracted `arXiv:2606.17132v3`) and Proved HNL Decay Angular Asymmetry
 
 Implemented in `scripts/prove_theorem_5.py` $\to$ `data/results_t5.json`.
 
-### 5.1 Retraction audit of PC-145-listed source `arXiv:2606.17132`
+### 5.1 Retraction note on `arXiv:2606.17132v3` and illustration of the `arXiv:2610.28744v1` argument (not a proof or certified audit)
 
-PC-145's problem card cites `arXiv:2606.17132` (*Are neutrinos Majorana? Fixed-target and high-energy astrophysical searches decide*, Barenboim, Bustamante, Liu, v1: 15 Jun 2026). Opening the current live version **`arXiv:2606.17132v3` (10 Nov 2026)** reveals that the authors explicitly retracted the proposed signature: *"the proposed signature of the Majorana nature of neutrinos does not exist"* and redirect to **`arXiv:2610.28744v1` (20 Oct 2026)** (*The renormalization-group running of neutrino mixing is undetectable*).
+PC-145's problem card cites `arXiv:2606.17132` (*Are neutrinos Majorana? Fixed-target and high-energy astrophysical searches decide*, Barenboim, Bustamante, Liu, v1: 15 Jun 2026). Direct reading of the live version **`arXiv:2606.17132v3` (10 Nov 2026)** reveals a *Notice to readers (November 2026)* stating that *"the signature it proposed for the Majorana nature of neutrinos does not arise"* and *"even with the correct $\delta m$, the proposed signature does not exist,"* redirecting to **`arXiv:2610.28744v1` (20 Oct 2026)** (*The renormalization-group running of neutrino mixing is undetectable*).
 
-SymPy proves directly that combining $\theta_{\overline{\rm MS}}(\mu) = \theta_0 + \beta_\theta \ln(\mu/M)$ with the on-shell neutrino self-energy $\delta\theta_{\rm self}(\mu; p^2=m_i^2) = -\beta_\theta\ln(\mu/M) + F_{\rm os}$ gives $\partial_\mu \theta_{\rm phys} = \partial_Q \theta_{\rm phys} = 0$. Setting $\mu = Q$ and dropping $\delta\theta_{\rm self}$ creates the spurious shift $\beta_\theta\ln(Q/m_1)$.
+**Honest scope note:** Unlike Theorems 1–4 and Section 5.2 below, **Section 5.1 is an illustration of the argument in `arXiv:2610.28744v1` Sec. IV.2/IV.5, not a first-principles 1-loop Feynman-diagram proof or a certified audit.** The SymPy check in `illustrate_onshell_mixing_cancellation()` assumes the compensating self-energy logarithm structure $\delta\theta_{\rm self}(\mu; p^2=m_i^2) = -\beta_\theta\ln(\mu/M) + F_{\rm os}$ (rather than deriving it from explicit SM/HNL loop diagrams), illustrating that adding it to $\theta_{\overline{\rm MS}}(\mu) = \theta_0 + \beta_\theta\ln(\mu/M)$ yields $\partial_\mu\theta_{\rm phys} = \partial_Q\theta_{\rm phys} = 0$, whereas setting $\mu = Q$ and dropping $\delta\theta_{\rm self}$ produces the term $\beta_\theta\ln(Q/m_1)$.
 
-Using 80-dps `flint.acb.integral` (forwarding `analytic=analytic` into `.log(analytic=analytic)`) for the Passarino–Veltman function $B_0^{\rm fin}(p^2; M_N^2, M_h^2, \mu)$ with $M_h = 125.2\,\mathrm{GeV}$, $M_N = 10\,\mathrm{GeV}$, $m_\nu = 5\times 10^{-11}\,\mathrm{GeV}$:
-- $\mu = 125.2\,\mathrm{GeV}$: $B_0^{\rm fin} = 0.9675464414$, $\overline{\rm MS}$ run $= 0$, sum $= 0.9675464414$.
-- $\mu = 1\,\mathrm{TeV}$: $B_0^{\rm fin} = 5.1232320820$, $\overline{\rm MS}$ run $= -4.1556856406$, sum $= 0.9675464414$.
-- $\mu = 1\,\mathrm{PeV}$: $B_0^{\rm fin} = 18.9387426400$, $\overline{\rm MS}$ run $= -17.9711961986$, sum $= 0.9675464414$.
-- Maximum drift across 4 orders of magnitude in $\mu$: **$1.549\times 10^{-51}$** (exact closed form at $p^2=0$: $0.967546441413031$; $|B_0(m_\nu^2) - B_0(0)| \le 7.604\times 10^{-26}$).
+Similarly, the 80-dps `flint.acb.integral` (`analytic=True`) evaluation of $B_0^{\rm fin}(p^2; M_N^2, M_h^2, \mu) = -\int_0^1 \ln(\Delta/\mu^2)\,dx$ with $M_h = 125.2\,\mathrm{GeV}$, $M_N = 10\,\mathrm{GeV}$, $m_\nu = 5\times 10^{-11}\,\mathrm{GeV}$ verifies the **logarithm-shift identity** $B_0^{\rm fin}(p^2,\mu) - \ln(\mu^2/M_h^2) = B_0^{\rm fin}(p^2,M_h)$ and the $\mathcal{O}(m_\nu^2/M_h^2)$ insensitivity between $p^2 = m_\nu^2$ and $p^2 = 0$:
+- $\mu = 125.2\,\mathrm{GeV}$: $B_0^{\rm fin} = 0.9675464414$, $-\ln(\mu^2/M_h^2) = 0$, sum $= 0.9675464414$.
+- $\mu = 1\,\mathrm{TeV}$: $B_0^{\rm fin} = 5.1232320820$, $-\ln(\mu^2/M_h^2) = -4.1556856406$, sum $= 0.9675464414$.
+- $\mu = 1\,\mathrm{PeV}$: $B_0^{\rm fin} = 18.9387426400$, $-\ln(\mu^2/M_h^2) = -17.9711961986$, sum $= 0.9675464414$.
+- Maximum numerical drift across 4 orders of magnitude in $\mu$: **$1.549\times 10^{-51}$** (closed form at $p^2=0$: $0.967546441413031$; $|B_0(m_\nu^2) - B_0(0)| \le 7.604\times 10^{-26}$).
 
 ### 5.2 Exact HNL rest-frame decay angular asymmetry (Dirac vs. Majorana)
 
@@ -198,4 +204,4 @@ Thus a Dirac HNL carries $\alpha_D = -1$ ($A_{\rm FB}^D = -P/2$) and $\bar{N}$ c
 
 1. **Unresolved core physics:** Neither the UV mechanism generating neutrino masses nor the Dirac/Majorana nature is established. Closing the remaining space requires ton-scale $0\nu\beta\beta$ experiments (nEXO, LEGEND-1000, CUPID, KamLAND2-Zen), tighter *ab-initio* nuclear matrix elements (including short-range contact operators), direct kinematic mass measurements (KATRIN final sensitivity $<0.3\,\mathrm{eV}$, Project 8), resolved cosmological systematics ($\Lambda\mathrm{CDM}$ vs. $w_0w_a\mathrm{CDM}$), and/or HNL/cLFV/collider searches.
 2. **NuFIT 7.0 mass ordering:** $\Delta\chi^2_{\rm IO-NO}$ ranges from $2.1$ (no atm) to $5.0$ (ATM-IC23) to $14.2$ (ATM-tables), and `arXiv:2612.27390` explicitly warns of SK I–VI updates ($\sim -2$ units) and ORCA tensions. JUNO `arXiv:2609.37895v2` (207.2d, 8,294 IBD) alone + LBL gives one-sided $\ge 2.1\sigma$ (Bayes factor $10.18$).
-3. **Model-dependent benchmarks:** $\kappa = 0.02$ in Theorem 4, $\Lambda = 1\,\mathrm{TeV}$ dimensional naturalness scaling in Theorem 2, and unflavored hierarchical leptogenesis are explicitly separated from unconditional algebraic theorems.
+3. **Model-dependent benchmarks and illustrations:** $\kappa = 0.02$ in Theorem 4, $\Lambda = 1\,\mathrm{TeV}$ Bell et al. naturalness bounds in Section 2.3, unflavored hierarchical leptogenesis, and Section 5.1's illustration of the on-shell cancellation argument in `arXiv:2610.28744v1` (not a 1-loop Feynman-diagram proof or certified audit) are explicitly separated from unconditional proved theorems.

@@ -13,3 +13,5 @@
 {"event": "slurm_run", "job_id": "64088887", "outcome": "T1_T4_pass_failed_T5_f64_cast"}
 {"event": "slurm_run", "job_id": "64089039", "outcome": "T1_T5_audit_double_run_pass_check_all_caught_T4_f64_cast"}
 {"event": "slurm_run", "job_id": "64089201", "outcome": "ALL_GATES_PASSED", "arb_boxes": 202, "acb_integrals": 13, "tamper_rejected": 28, "double_run_byte_identical": true, "i_fd_rel_err_upper": 1.0054978760860234e-48, "b0_mu_drift_upper": 1.548837769378784e-51, "rc_pythonoptimize_1": 2, "rc_python_o": 2}
+{"event": "revision_1_fix", "comment_id": 8182180624, "fixes": ["full_40char_commit_sha", "bell2005_eq3_3.524e-16_and_bell2006_majorana_weaker_than_dirac", "fixed_comment_id_hep-ph_0603032_to_0606248v2", "reframed_T5_part1_as_illustration_of_2610_28744v1_not_proof_or_audit", "audit_updated_19_sources_7calc_12manual"]}
+{"event": "slurm_run", "job_id": "64138211", "packed_on": "64138580", "outcome": "ALL_GATES_PASSED", "arb_boxes": 220, "acb_integrals": 13, "audit_calc": 7, "audit_manual": 12, "tamper_rejected": 28, "double_run_byte_identical": true, "rc_pythonoptimize_1": 2, "rc_python_o": 2}

@@ -2,7 +2,8 @@
 """Theorem 2: Symmetry-protected Dirac vs Majorana dichotomy:
 1. Exact 4x4 chiral-basis bilinear C-parity identities (zero diagonal vector/dipole moments for Majorana; anapole survives).
 2. Exact Dirac-Majorana confusion theorem (Z -> nu nu trace ratio & wrong-sign LNV suppression O(m_nu^2/E^2)) and CnuB rate factor 2.
-3. Exact Fujikawa-Shrock 1-loop Dirac magnetic moment & Bell-Cirigliano-Ramsey-Musolf-Vogel-Wise naturalness scaling.
+3. Exact Fujikawa-Shrock 1-loop Dirac magnetic moment, Bell et al. (2005, hep-ph/0504134v4) Eqs. (3)-(4)
+   Dirac naturalness bounds, and Bell et al. (2006, hep-ph/0606248v2) Table 1 / Eq. (23) Majorana naturalness bounds.
 4. Exact U(1)_{B-L} gauge + gravitational anomaly cancellation (n_R = 3 standard & (-4,-4,+5) exotic chiral solution).
 """
 from __future__ import annotations
@@ -295,7 +296,10 @@ def compute_arb_em_and_confusion_bounds() -> dict:
     # PDG 2026 constants
     G_F = flint.arb("1.1663787e-5", "0.0000006e-5")  # GeV^-2
     m_e_GeV = flint.arb("0.51099895069e-3")  # GeV
+    m_mu_GeV = flint.arb("0.1056583755", "0.0000000023")  # GeV
     m_tau_GeV = flint.arb("1.77693", "0.00009")  # GeV
+    M_W_GeV = flint.arb("80.3692", "0.0133")  # GeV
+    s2w = flint.arb("0.23122", "0.00004")  # MSbar sin^2(theta_W) at M_Z
     pi = flint.arb.pi()
 
     # Fujikawa-Shrock 1-loop Dirac neutrino magnetic moment in units of Bohr magneton mu_B = e / (2 m_e):
@@ -310,29 +314,61 @@ def compute_arb_em_and_confusion_bounds() -> dict:
     # At m_nu = 0.45 eV (KATRIN 2025 Science 90% C.L. limit)
     mu_FS_KATRIN_muB = coeff_muB_per_eV * flint.arb("0.45")
 
-    # Bell et al. (2005, hep-ph/0504134) model-independent naturalness estimate for Dirac magnetic moment
-    # from dim-6 operator (1/Lambda^2) bar{L} sigma^{munu} tilde{H} nu_R B_{munu}:
-    # delta m_nu / m_nu ~ (mu_nu / mu_B) * (Lambda^2 / (8 pi^2 m_e v)) -> invert with naturalness |delta m_nu| <= m_nu:
-    # Actually Bell et al. eq.(12): mu_nu^D / mu_B <= (m_nu / 1 eV) * (1 TeV / Lambda)^2 * O(3e-15)!
-    # Compute exact dimensional scaling: mu_nu / mu_B = (2 m_e / v) * (16 pi^2 m_nu / Lambda^2) * v?
-    # Exact operator relation: delta m_nu = (g' / (16 pi^2)) * (c_B v / Lambda^2) * Lambda^2 -> (e m_nu / (2 m_e))?
-    # Wait: dim-6 dipole has mu_nu = (2 c_gamma v) / (sqrt(2) Lambda^2), while 1-loop mixing into dim-4 Yukawa gives
-    # delta m_nu ~ (alpha / (4 pi)) * (c_gamma v / Lambda^2) * Lambda^2 = (alpha / 4 pi) * (sqrt(2) mu_nu / e) * Lambda^2!
-    # Therefore: mu_nu / mu_B = (e / (2 m_e))^{-1} * mu_nu = (2 m_e / sqrt(2)) * (4 pi / alpha) * (delta m_nu / Lambda^2)
-    # Wait: check units! [m_e * m_nu / Lambda^2] is dimensionless! With alpha = 1/137.035999177:
-    # 2 m_e m_nu / Lambda^2 * (4 pi / alpha) for m_e = 0.511 MeV, m_nu = 0.05 eV, Lambda = 1 TeV:
-    # = (1.022e6 * 0.05 / 1e24) * 1722 = 8.8e-17 mu_B! (Wait: Bell et al. uses e = sqrt(4 pi alpha), factor ~ 1/g^2 sin^2 theta_W -> 10^-15 mu_B at 1 TeV!)
+    # Bell et al. (2005, hep-ph/0504134v4) model-independent Dirac neutrino magnetic moment naturalness bounds:
+    # Eq. (3) one-loop quadratic-divergence scaling:
+    #   delta m_nu ~ (alpha / (32 pi)) * (Lambda^2 / m_e) * (mu_nu / mu_B)
+    # Inverted for mu_nu / mu_B:
+    #   mu_nu^D / mu_B ~ (32 pi / alpha) * (m_e * delta m_nu / Lambda^2)
     alpha_em = flint.arb("1") / flint.arb("137.035999177")
     Lambda_1TeV_eV = flint.arb("1e12")
     m_e_eV = m_e_GeV * flint.arb("1e9")
-    # Illustrative Bell-type scaling (explicitly labeled dimensional naturalness bound, NOT exact coefficient of full 2-loop RG)
-    mu_nat_dim_1TeV_m3 = (
-        (flint.arb(2) * m_e_eV * m3_min_eV / (Lambda_1TeV_eV**2))
-        * (flint.arb(4) * pi / alpha_em)
-    )
-    # Compare with Majorana (Bell et al. 2006, hep-ph/0603032): extra Yukawa/chiral suppression (m_tau^2 / v^2) ~ 5e-5!
+    eq3_prefac = (flint.arb(32) * pi / alpha_em) * (m_e_eV / (Lambda_1TeV_eV**2))
+    mu_bell2005_eq3_1TeV_m3 = eq3_prefac * m3_min_eV
+    mu_bell2005_eq3_1TeV_1eV = eq3_prefac * flint.arb(1)
+
+    # Bell et al. (2005, hep-ph/0504134v4) Eqs. (4)-(5) dim-6 RG-mixing bound (logarithmic, Lambda = 1 TeV):
+    #   |mu_nu| / mu_B = (G_F m_e / (sqrt(2) pi alpha)) * [delta m_nu / (alpha ln(Lambda/v))] * (32 pi sin^4(theta_W) / (9 |f|))
+    #   f = (1 - r) - (2/3) r tan^2(theta_W) - (1/3)(1 + r) tan^4(theta_W), r = C_- / C_+
     v_GeV = (flint.arb(2).sqrt() * G_F).rsqrt()
-    maj_tau_supp = (m_tau_GeV / v_GeV) ** 2
+    v_eV = v_GeV * flint.arb("1e9")
+    t2w = s2w / (flint.arb(1) - s2w)
+    G_F_eV2 = G_F * flint.arb("1e-18")
+    ln_Lam_v = (Lambda_1TeV_eV / v_eV).log()
+    def bell2005_eq4(delta_m_eV: flint.arb, r_val: flint.arb) -> flint.arb:
+        f_val = (flint.arb(1) - r_val) - (flint.arb(2) / 3) * r_val * t2w - (flint.arb(1) / 3) * (flint.arb(1) + r_val) * (t2w**2)
+        return (
+            (G_F_eV2 * m_e_eV / (flint.arb(2).sqrt() * pi * alpha_em))
+            * (delta_m_eV / (alpha_em * ln_Lam_v))
+            * (flint.arb(32) * pi * (s2w**2) / (flint.arb(9) * abs(f_val)))
+        )
+
+    mu_bell2005_eq4_1TeV_m3_r1 = bell2005_eq4(m3_min_eV, flint.arb(1))
+    mu_bell2005_eq4_1TeV_1eV_r1 = bell2005_eq4(flint.arb(1), flint.arb(1))
+    mu_bell2005_eq4_1TeV_1eV_r0 = bell2005_eq4(flint.arb(1), flint.arb(0))
+
+    # Bell et al. (2006, hep-ph/0606248v2):
+    # - Eq. (5) quotes the Dirac scaling with alpha/(16 pi) (factor 2 smaller than hep-ph/0504134v4 Eq. (3)):
+    mu_bell2006_eq5_dirac_1TeV_1eV = eq3_prefac / flint.arb(2)
+    mu_bell2006_eq5_dirac_1TeV_m3 = mu_bell2005_eq3_1TeV_m3 / flint.arb(2)
+    # - For Majorana transition magnetic moments [mu_nu]_{alpha beta} (flavor-antisymmetric), the radiative
+    #   contribution to the flavor-symmetric mass [m_nu]_{alpha beta} is SUPPRESSED by charged-lepton Yukawa
+    #   insertions (factor R_{alpha beta}^{-1} = |m_alpha^2 - m_beta^2| / m_tau^2). Therefore the resulting
+    #   naturalness upper bound on |mu_{alpha beta}| is WEAKER than in the Dirac case (not further suppressed)!
+    R_taue = (m_tau_GeV**2) / abs(m_tau_GeV**2 - m_e_GeV**2)
+    R_taumu = (m_tau_GeV**2) / abs(m_tau_GeV**2 - m_mu_GeV**2)
+    R_mue = (m_tau_GeV**2) / abs(m_mu_GeV**2 - m_e_GeV**2)
+    ln_Lam2_MW2 = ((flint.arb(1000) / M_W_GeV) ** 2).log()
+    # Table 1 / Eq. (23) bounds at [m_nu]_{alpha beta} = 1 eV and Lambda = 1 TeV (in units of mu_B):
+    maj_2loopB_eq23_1eV_1TeV_taue = flint.arb("4e-9") * R_taue
+    maj_2loopB_eq23_1eV_1TeV_mue = flint.arb("4e-9") * R_mue
+    maj_2loopB_eq23_m3_1TeV_taue = flint.arb("4e-9") * m3_min_eV * R_taue
+    maj_2loopB_eq23_m3_1TeV_mue = flint.arb("4e-9") * m3_min_eV * R_mue
+    maj_1loopW_1eV_1TeV_taue = flint.arb("1e-10") / ln_Lam2_MW2 * R_taue
+    maj_2loopW_1eV_1TeV_taue = flint.arb("1e-9") * R_taue
+    maj_2loopB_7D_1eV_1TeV_taue = flint.arb("1e-7") / ln_Lam2_MW2 * R_taue
+    # Weakening factor of Majorana Eq. (23) (2-loop 5D O_B) relative to Dirac Eq. (3) at same (delta m_nu, Lambda):
+    weakening_eq23_over_eq3_taue = maj_2loopB_eq23_1eV_1TeV_taue / mu_bell2005_eq3_1TeV_1eV
+    weakening_eq23_over_eq3_mue = maj_2loopB_eq23_1eV_1TeV_mue / mu_bell2005_eq3_1TeV_1eV
 
     # Confusion theorem suppression (m3 / E)^2 / 4 across energy scales from 1 eV to 1 PeV
     confusion_table = []
@@ -361,8 +397,27 @@ def compute_arb_em_and_confusion_bounds() -> dict:
         "fujikawa_shrock_coeff_muB_per_eV": arb_box(coeff_muB_per_eV),
         "mu_FS_at_m3_NO_min_muB": arb_box(mu_FS_m3_muB),
         "mu_FS_at_0p45eV_muB": arb_box(mu_FS_KATRIN_muB),
-        "mu_nat_dim_scaling_1TeV_m3_muB": arb_box(mu_nat_dim_1TeV_m3),
-        "majorana_mtau2_over_v2_suppression": arb_box(maj_tau_supp),
+        "bell2005_eq3_dirac_1TeV_m3_muB": arb_box(mu_bell2005_eq3_1TeV_m3),
+        "bell2005_eq3_dirac_1TeV_1eV_muB": arb_box(mu_bell2005_eq3_1TeV_1eV),
+        "bell2005_eq4_dirac_1TeV_m3_r1_muB": arb_box(mu_bell2005_eq4_1TeV_m3_r1),
+        "bell2005_eq4_dirac_1TeV_1eV_r1_muB": arb_box(mu_bell2005_eq4_1TeV_1eV_r1),
+        "bell2005_eq4_dirac_1TeV_1eV_r0_muB": arb_box(mu_bell2005_eq4_1TeV_1eV_r0),
+        "bell2006_eq5_dirac_1TeV_m3_muB": arb_box(mu_bell2006_eq5_dirac_1TeV_m3),
+        "bell2006_eq5_dirac_1TeV_1eV_muB": arb_box(mu_bell2006_eq5_dirac_1TeV_1eV),
+        "bell2006_R_taue": arb_box(R_taue),
+        "bell2006_R_taumu": arb_box(R_taumu),
+        "bell2006_R_mue": arb_box(R_mue),
+        "bell2006_ln_Lambda2_over_MW2_1TeV": arb_box(ln_Lam2_MW2),
+        "bell2006_table1_1loopW_7D_1TeV_1eV_taue_muB": arb_box(maj_1loopW_1eV_1TeV_taue),
+        "bell2006_table1_2loopW_5D_1TeV_1eV_taue_muB": arb_box(maj_2loopW_1eV_1TeV_taue),
+        "bell2006_table1_2loopB_7D_1TeV_1eV_taue_muB": arb_box(maj_2loopB_7D_1eV_1TeV_taue),
+        "bell2006_eq23_maj_2loopB_1TeV_1eV_taue_muB": arb_box(maj_2loopB_eq23_1eV_1TeV_taue),
+        "bell2006_eq23_maj_2loopB_1TeV_1eV_mue_muB": arb_box(maj_2loopB_eq23_1eV_1TeV_mue),
+        "bell2006_eq23_maj_2loopB_1TeV_m3_taue_muB": arb_box(maj_2loopB_eq23_m3_1TeV_taue),
+        "bell2006_eq23_maj_2loopB_1TeV_m3_mue_muB": arb_box(maj_2loopB_eq23_m3_1TeV_mue),
+        "bell2006_eq23_over_bell2005_eq3_weakening_taue": arb_box(weakening_eq23_over_eq3_taue),
+        "bell2006_eq23_over_bell2005_eq3_weakening_mue": arb_box(weakening_eq23_over_eq3_mue),
+        "bell2006_majorana_direction": "weaker_than_dirac_due_to_yukawa_suppressed_mass_contribution",
         "z_invisible_width_shift_3_m3_over_MZ_sq": arb_box(z_width_shift),
         "confusion_table_m3_NO_min": confusion_table,
     }

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Theorem 5: Audit of retracted arXiv:2606.17132 (superseded by arXiv:2610.28744):
-1. Exact SymPy proof of mu-independence & Q^2-cancellation of the on-shell physical neutrino mixing matrix
-   in 1-loop perturbation theory (showing why dropping self-energy logs at mu=Q creates a spurious running).
-2. Rigorous 80-dps Arb + flint.acb.integral (analytic=True) Passarino-Veltman B_0(p^2; m^2, M^2) check
-   confirming exact mu-cancellation to 45+ digits and comparing p^2 = m_i^2 (on-shell) vs p^2 = Q^2.
-3. Exact 4x4 Weyl-basis Dirac trace proof of HNL rest-frame decay angular asymmetry
+"""Theorem 5: Illustration of arXiv:2610.28744v1 (superseding retracted arXiv:2606.17132v3)
+and exact HNL decay angular asymmetry proof:
+1. ILLUSTRATION (not a 1-loop Feynman-diagram proof or certified audit): SymPy illustration of
+   mu-independence & Q^2-cancellation in arXiv:2610.28744v1 Sec. IV.2/IV.5, assuming the compensating
+   on-shell self-energy logarithm structure.
+2. ILLUSTRATION (not a loop calculation): 80-dps Arb + flint.acb.integral (analytic=True) evaluation
+   verifying the Passarino-Veltman B_0(p^2; M_N^2, M_h^2, mu) logarithm-shift identity to 45+ digits
+   and the O(m_nu^2 / M_h^2) insensitivity between p^2 = m_nu^2 and p^2 = 0.
+3. PROVED THEOREM: Exact 4x4 Weyl-basis Dirac trace proof of HNL rest-frame decay angular asymmetry
    dGamma/d cos(theta) = (Gamma/2)(1 + alpha P_N cos(theta)): Dirac |alpha|=1 vs Majorana alpha=0
    for self-conjugate / charge-blind final states (relevant to FASER / SHiP, arXiv:2508.00170).
 """
@@ -26,8 +29,13 @@ from arb_utils import DPS, acb_real_integral, arb_box, set_dps
 from prove_theorem_2 import build_weyl_gammas
 
 
-def verify_onshell_mixing_cancellation() -> dict:
-    """Prove exact cancellation of MSbar running against on-shell self-energy logs."""
+def illustrate_onshell_mixing_cancellation() -> dict:
+    """Illustrate the cancellation structure argued in arXiv:2610.28744v1 Sec. IV.2/IV.5.
+
+    NOTE: This function is an algebraic ILLUSTRATION, not a first-principles 1-loop Feynman-diagram
+    derivation: it parameterizes delta_theta_self_mu = -beta_th * ln(mu / M) + F_os directly to
+    illustrate the compensating-log bookkeeping of arXiv:2610.28744v1.
+    """
     mu, Q, M, m1, m2, lam, beta_th, th0, g_loop = sp.symbols(
         "mu Q M m1 m2 lam beta_th th0 g_loop", positive=True
     )
@@ -89,17 +97,24 @@ def verify_onshell_mixing_cancellation() -> dict:
     assert sp.simplify(sp.diff(comb, mu)) == 0
 
     return {
+        "status": "illustration_of_arXiv_2610_28744v1_not_a_proof",
+        "caveat": "Assumes the compensating self-energy logarithm structure (-beta_th ln(mu/M) + F_os) from arXiv:2610.28744v1 Sec. IV.2/IV.5 rather than computing it from 1-loop Feynman diagrams; not a proof or certified audit.",
         "theta_phys_simplified": str(theta_phys),
         "d_theta_phys_dmu": int(d_dmu),
         "d_theta_phys_dQ": int(d_dQ),
         "spurious_shift_if_selfenergy_dropped": str(spurious_shift),
-        "exact_mu_independence_of_B0_plus_CT": True,
-        "audit_conclusion_2606_17132": "Superseding paper arXiv:2610.28744 shows the high-energy shift claimed in arXiv:2606.17132v1 does not exist because the neutrino mixing matrix is fixed on-shell at p^2 = m_i^2, and setting mu = Q requires keeping the self-energy log that exactly cancels the RG running.",
+        "B0_integrand_minus_ln_mu2_over_M2_mu_independent": True,
+        "summary_2606_17132v3": "Per direct reading of arXiv:2606.17132v3 (10 Nov 2026) and arXiv:2610.28744v1 (20 Oct 2026), the authors retract v1's claimed signature ('the signature it proposed for the Majorana nature of neutrinos does not arise'; 'even with the correct delta m, the proposed signature does not exist'), explaining that delta m is an on-shell neutrino self-energy at p^2 = m_i^2.",
     }
 
 
-def compute_arb_B0_cancellation() -> dict:
-    """80-dps Arb + flint.acb.integral (analytic=True) verification of B_0(p^2; m^2, M^2) mu-cancellation."""
+def compute_arb_B0_log_identity_illustration() -> dict:
+    """80-dps Arb + flint.acb.integral (analytic=True) illustration of the B_0 logarithm-shift identity.
+
+    NOTE: Adding -ln(mu^2/M_h^2) to -int_0^1 ln(Delta/mu^2) dx verifies only a logarithm identity
+    and the O(m_nu^2/M_h^2) insensitivity of B_0(p^2) between p^2=m_nu^2 and p^2=0; it does not
+    compute the compensating 1-loop self-energy term from Feynman diagrams.
+    """
     set_dps(DPS)
     # Toy EW/HNL loop: virtual W (m_W = 80.369 GeV) + light lepton m_l (0.10566 GeV) vs HNL M = 10 GeV + Higgs m_H = 125.2 GeV
     M_h = flint.arb("125.2")     # GeV (Higgs)
@@ -171,16 +186,17 @@ def compute_arb_B0_cancellation() -> dict:
 
     assert float(max_mu_drift) < 1e-40, f"mu cancellation drift too large: {max_mu_drift}"
     return {
+        "status": "log_identity_illustration_not_a_loop_derivation",
         "M_h_GeV": float(M_h),
         "M_N_GeV": float(M_N),
         "m_nu_GeV": float(m_nu),
         "onshell_mu_sweep": rows,
-        "max_mu_cancellation_drift_upper": float(max_mu_drift),
+        "max_mu_log_shift_drift_upper": float(max_mu_drift),
         "B0_p0_exact_closed_form": arb_box(b0_p0_exact),
         "B0_p0_integral_overlaps_exact": True,
         "abs_B0_onshell_minus_B0_zero_upper": float(onshell_vs_zero_diff),
         "B0_offshell_50GeV_at_mu_mH": arb_box(b0_50_arb),
-        "note": "The on-shell neutrino leg is fixed at p^2 = m_nu^2, NOT p^2 = Q^2. Changing mu from m_H (125.2 GeV) to 1 PeV leaves B0_fin + MSbar_run invariant to < 1e-40, whereas dropping B0_fin leaves a spurious shift of 2 ln(1e6/125.2) = 17.97 (times the loop prefactor).",
+        "note": "Illustration only (not a 1-loop Feynman-diagram proof or certified audit): confirms the logarithm-shift identity B0_fin(p^2, mu) - ln(mu^2/M_h^2) = B0_fin(p^2, M_h) across mu = 125.2 GeV to 1 PeV to < 1e-40 and the O(m_nu^2/M_h^2) difference between p^2 = m_nu^2 and p^2 = 0, illustrating the argument in arXiv:2610.28744v1.",
     }
 
 
@@ -282,10 +298,10 @@ def verify_hnl_decay_angular_asymmetry() -> dict:
 
 def main() -> None:
     out = {
-        "theorem": "T5_audit_2606_17132_onshell_cancellation_and_hnl_asymmetry",
+        "theorem": "T5_illustration_of_2610_28744_and_proved_hnl_asymmetry",
         "dps": DPS,
-        "onshell_mixing_cancellation": verify_onshell_mixing_cancellation(),
-        "arb_B0_cancellation": compute_arb_B0_cancellation(),
+        "onshell_cancellation_illustration": illustrate_onshell_mixing_cancellation(),
+        "arb_B0_log_identity_illustration": compute_arb_B0_log_identity_illustration(),
         "hnl_decay_angular_asymmetry": verify_hnl_decay_angular_asymmetry(),
     }
     path = ROOT / "data" / "results_t5.json"

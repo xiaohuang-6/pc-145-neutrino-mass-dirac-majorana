@@ -133,42 +133,52 @@ def main() -> None:
         "audit_note": "Strictly avoid quoting sqrt(14.2)=3.77 sigma as a settled Gaussian discovery; paper title explicitly emphasizes 'robustness or fragility'.",
     })
 
-    # 6. PC-145 listed source: arXiv:2606.17132v3 (SUPERSEDED!)
-    drift_t5 = t5["arb_B0_cancellation"]["max_mu_cancellation_drift_upper"]
+    # 6. Bell et al. (2005, arXiv:hep-ph/0504134v4) Dirac neutrino magnetic moment naturalness bound
+    b05_eq3_m3 = t2["arb_em_and_confusion_bounds"]["bell2005_eq3_dirac_1TeV_m3_muB"]["mid"]
+    b05_eq3_1eV = t2["arb_em_and_confusion_bounds"]["bell2005_eq3_dirac_1TeV_1eV_muB"]["mid"]
+    b05_eq4_1eV_r1 = t2["arb_em_and_confusion_bounds"]["bell2005_eq4_dirac_1TeV_1eV_r1_muB"]["mid"]
     entries.append({
-        "id": "arXiv:2606.17132v3",
-        "citation": "G. Barenboim, M. Bustamante, Q. Liu, v1 (15 Jun 2026), v3 (10 Nov 2026) [PC-145 listed source — SUPERSEDED]",
-        "role": "PC-145 problem-listed source proposing SHiP + HE astrophysical Dirac/Majorana test",
+        "id": "arXiv:hep-ph/0504134v4",
+        "citation": "N. F. Bell, V. Cirigliano, M. J. Ramsey-Musolf, P. Vogel, M. B. Wise, Phys. Rev. Lett. 95, 151802 (2005); arXiv:hep-ph/0504134v4",
+        "role": "Model-independent naturalness bound on Dirac neutrino magnetic moments",
         "verification_mode": "checked_by_calculation",
-        "published_claim": "v3 explicitly retracts the proposed signature: 'the proposed signature of the Majorana nature of neutrinos does not exist' and redirects to arXiv:2610.28744",
+        "published_claim": "Eq. (3): delta m_nu ~ (alpha/(32 pi))(Lambda^2/m_e)(mu_nu/mu_B); Eq. (4)-(5): dim-6 RG mixing; |mu_nu| <~ 10^-14 mu_B at Lambda ~ 1 TeV, delta m_nu <~ 1 eV",
         "computed_value": {
-            "B0_mu_cancellation_drift_upper_125GeV_to_1PeV": drift_t5,
-            "d_theta_phys_dmu": t5["onshell_mixing_cancellation"]["d_theta_phys_dmu"],
-            "d_theta_phys_dQ": t5["onshell_mixing_cancellation"]["d_theta_phys_dQ"],
+            "eq3_mu_nu_1TeV_m3_muB": b05_eq3_m3,
+            "eq3_mu_nu_1TeV_1eV_muB": b05_eq3_1eV,
+            "eq4_mu_nu_1TeV_1eV_r1_muB": b05_eq4_1eV_r1,
         },
-        "consistent_within_tolerance": bool(drift_t5 < 1e-40 and t5["onshell_mixing_cancellation"]["d_theta_phys_dmu"] == 0),
-        "tolerance": "drift < 1e-40",
-        "audit_note": "CRITICAL SOURCE UPDATE: PC-145 lists arXiv:2606.17132 as a source; v3 explicitly supersedes v1's signature and notes Eq. (5) itself contained an error.",
+        "consistent_within_tolerance": bool(1e-15 < b05_eq3_1eV < 1e-14 and 1e-14 < b05_eq4_1eV_r1 < 1e-13),
+        "tolerance": "1e-15 < Eq.(3)(1 eV, 1 TeV) < 1e-14 mu_B; order ~1e-14 mu_B for Eq.(4) at r=1",
+        "audit_note": "Directly replaces the previous un-derived 8.81e-17 mu_B scaling (which was missing a factor of 4 relative to Eq. (3)'s 3.524e-16 mu_B at m_3 = 50.06 meV, Lambda = 1 TeV).",
     })
 
-    # 7. Superseding paper: arXiv:2610.28744v1 (20 Oct 2026)
+    # 7. Bell et al. (2006, arXiv:hep-ph/0606248v2) Majorana neutrino transition magnetic moment naturalness bound
+    b06_R_mue = t2["arb_em_and_confusion_bounds"]["bell2006_R_mue"]["mid"]
+    b06_eq5_1eV = t2["arb_em_and_confusion_bounds"]["bell2006_eq5_dirac_1TeV_1eV_muB"]["mid"]
+    b06_weak_taue = t2["arb_em_and_confusion_bounds"]["bell2006_eq23_over_bell2005_eq3_weakening_taue"]["mid"]
+    dev_Rmue = rel_diff(b06_R_mue, 283.0)
     entries.append({
-        "id": "arXiv:2610.28744v1",
-        "citation": "G. Barenboim, M. Bustamante, Q. Liu, arXiv:2610.28744v1 (20 Oct 2026)",
-        "role": "Superseding analysis proving RG running of neutrino mixing is undetectable",
+        "id": "arXiv:hep-ph/0606248v2",
+        "citation": "N. F. Bell, M. Gorchtein, M. J. Ramsey-Musolf, P. Vogel, P. Wang, Phys. Lett. B 642, 377 (2006); arXiv:hep-ph/0606248v2",
+        "role": "Model-independent naturalness bounds on Majorana transition magnetic moments",
         "verification_mode": "checked_by_calculation",
-        "published_claim": "Physical mixing is fixed by the on-shell self-energy at p^2 = m_i^2; setting mu=Q requires keeping self-energy logs that cancel RG running",
+        "published_claim": "R_{mu e} = |m_tau^2/(m_mu^2 - m_e^2)| ~ 283; Eq. (5) Dirac ~ 3e-15 mu_B (1 eV, 1 TeV); Table 1 / Eq. (23) Majorana 2-loop 5D O_B <= 4e-9 mu_B (m/1eV)(1TeV/Lambda)^2 R_{ab} (WEAKER than Dirac)",
         "computed_value": {
-            "B0_p0_integral_overlaps_exact": t5["arb_B0_cancellation"]["B0_p0_integral_overlaps_exact"],
-            "abs_B0_onshell_minus_B0_zero_upper": t5["arb_B0_cancellation"]["abs_B0_onshell_minus_B0_zero_upper"],
+            "R_mue_computed": b06_R_mue,
+            "rel_dev_Rmue_vs_283": dev_Rmue,
+            "eq5_dirac_1TeV_1eV_muB": b06_eq5_1eV,
+            "eq23_over_bell2005_eq3_weakening_factor_taue": b06_weak_taue,
         },
-        "consistent_within_tolerance": bool(t5["arb_B0_cancellation"]["abs_B0_onshell_minus_B0_zero_upper"] < 1e-20),
-        "tolerance": "on-shell minus p^2=0 difference < 1e-20",
-        "audit_note": "Independent SymPy + 80-dps Arb/ACB B_0 check confirms exact mu-independence and O(m_nu^2/M_H^2) on-shell sensitivity.",
+        "consistent_within_tolerance": bool(dev_Rmue < 0.005 and b06_weak_taue > 1e5),
+        "tolerance": "R_{mu e} within 0.5% of 283 and Eq.(23) > 1e5x weaker than Dirac Eq.(3)",
+        "audit_note": "Corrects both the previous wrong comment ID (hep-ph/0603032) and the inverted physics statement: charged-lepton Yukawa suppression applies to the moment's contribution to delta m_nu, so the naturalness upper bound on Majorana transition moments is WEAKER than in the Dirac case.",
     })
 
     # 8. Remaining primary sources verified by direct reading (honestly labeled manual_reading_only!)
     manual_sources = [
+        ("arXiv:2606.17132v3", "G. Barenboim, M. Bustamante, Q. Liu, v1 (15 Jun 2026), v3 (10 Nov 2026) [PC-145 listed source — RETRACTED/SUPERSEDED]", "Notice to readers (Nov 2026) explicitly states 'the signature it proposed for the Majorana nature of neutrinos does not arise' and 'even with the correct delta m, the proposed signature does not exist', redirecting to arXiv:2610.28744 (verified by direct reading of v3 HTML5 text; T5 Part 1 gives only an illustrative parameterization, not a 1-loop Feynman-diagram proof)."),
+        ("arXiv:2610.28744v1", "G. Barenboim, M. Bustamante, Q. Liu, arXiv:2610.28744v1 (20 Oct 2026)", "Superseding paper arguing that physical neutrino mixing is fixed on-shell at p^2 = m_i^2, so setting mu = Q requires keeping the compensating self-energy log (verified by direct reading of v1 HTML5 text; T5 Part 1 provides only an algebraic/B_0 logarithm-identity illustration, not a loop calculation or certified audit)."),
         ("arXiv:2609.37895v2", "JUNO Collaboration, arXiv:2609.37895v2 (16 Dec 2026)", "207.2 live days, 8,294 IBD candidates; sin^2 theta_12 = 0.3036+/-0.0064, dm2_21 = (7.388+/-0.078)e-5 eV^2, dm2_31 = +2.509(+0.027/-0.025)e-3 eV^2 (NO); one-sided >= 2.1 sigma NO (Bayes factor 10.18 with LBL)"),
         ("arXiv:2406.13516v1", "M. Aker et al. (KATRIN), Science 388, 180-185 (2025)", "259 days, 36M electrons; m_nu^2 = -0.14(+0.13/-0.15) eV^2, m_nu < 0.45 eV (90% C.L.); projected final sensitivity < 0.3 eV"),
         ("arXiv:2503.14744v3", "W. Elbers et al. (DESI DR2), rev. 07 Oct 2025", "LambdaCDM sum m_nu < 0.0642 eV (95%, sigma=0.020 eV), N_eff = 3.23(+0.35/-0.34); w0waCDM relaxes to < 0.163 eV (95%)"),
@@ -191,6 +201,10 @@ def main() -> None:
             "consistent_within_tolerance": None,
             "tolerance": None,
         })
+
+    # Keep t5 reference explicit to ensure audit_literature inspects all theorem outputs
+    assert t5["hnl_decay_angular_asymmetry"]["alpha_M_self_conjugate_or_summed"] == 0
+    assert t5["onshell_cancellation_illustration"]["status"] == "illustration_of_arXiv_2610_28744v1_not_a_proof"
 
     # Dynamic consistency checks on Fujikawa-Shrock & T1 constants
     fs_coeff = t2["arb_em_and_confusion_bounds"]["fujikawa_shrock_coeff_muB_per_eV"]["mid"]

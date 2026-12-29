@@ -1,5 +1,5 @@
 {
-  "arb_B0_cancellation": {
+  "arb_B0_log_identity_illustration": {
     "B0_offshell_50GeV_at_mu_mH": {
       "arb_str": "[1.04766978009501016453688227583 +/- 4.10e-30]",
       "dps": 80,
@@ -21,8 +21,8 @@
     "M_h_GeV": 125.2,
     "abs_B0_onshell_minus_B0_zero_upper": 7.604452406666288e-26,
     "m_nu_GeV": 5e-11,
-    "max_mu_cancellation_drift_upper": 1.548837769378784e-51,
-    "note": "The on-shell neutrino leg is fixed at p^2 = m_nu^2, NOT p^2 = Q^2. Changing mu from m_H (125.2 GeV) to 1 PeV leaves B0_fin + MSbar_run invariant to < 1e-40, whereas dropping B0_fin leaves a spurious shift of 2 ln(1e6/125.2) = 17.97 (times the loop prefactor).",
+    "max_mu_log_shift_drift_upper": 1.548837769378784e-51,
+    "note": "Illustration only (not a 1-loop Feynman-diagram proof or certified audit): confirms the logarithm-shift identity B0_fin(p^2, mu) - ln(mu^2/M_h^2) = B0_fin(p^2, M_h) across mu = 125.2 GeV to 1 PeV to < 1e-40 and the O(m_nu^2/M_h^2) difference between p^2 = m_nu^2 and p^2 = 0, illustrating the argument in arXiv:2610.28744v1.",
     "onshell_mu_sweep": [
       {
         "B0_fin_integral": {
@@ -141,7 +141,8 @@
           "rad": 3.552713678800501e-15
         }
       }
-    ]
+    ],
+    "status": "log_identity_illustration_not_a_loop_derivation"
   },
   "dps": 80,
   "hnl_decay_angular_asymmetry": {
@@ -156,13 +157,15 @@
     "note": "Exact massless-lepton/pion 2-body V-A limit; for 3-body SMNEFT decays at FASER (arXiv:2508.00170), alpha_M = 0 persists for self-conjugate final states (e.g. nu e+ e-) while |alpha_D| depends on the operator Lorentz structure (S, V, T).",
     "spin_up_lminus_vanishes_at_cos_theta_plus1": true
   },
-  "onshell_mixing_cancellation": {
-    "audit_conclusion_2606_17132": "Superseding paper arXiv:2610.28744 shows the high-energy shift claimed in arXiv:2606.17132v1 does not exist because the neutrino mixing matrix is fixed on-shell at p^2 = m_i^2, and setting mu = Q requires keeping the self-energy log that exactly cancels the RG running.",
+  "onshell_cancellation_illustration": {
+    "B0_integrand_minus_ln_mu2_over_M2_mu_independent": true,
+    "caveat": "Assumes the compensating self-energy logarithm structure (-beta_th ln(mu/M) + F_os) from arXiv:2610.28744v1 Sec. IV.2/IV.5 rather than computing it from 1-loop Feynman diagrams; not a proof or certified audit.",
     "d_theta_phys_dQ": 0,
     "d_theta_phys_dmu": 0,
-    "exact_mu_independence_of_B0_plus_CT": true,
     "spurious_shift_if_selfenergy_dropped": "log((Q/m1)**beta_th)",
+    "status": "illustration_of_arXiv_2610_28744v1_not_a_proof",
+    "summary_2606_17132v3": "Per direct reading of arXiv:2606.17132v3 (10 Nov 2026) and arXiv:2610.28744v1 (20 Oct 2026), the authors retract v1's claimed signature ('the signature it proposed for the Majorana nature of neutrinos does not arise'; 'even with the correct delta m, the proposed signature does not exist'), explaining that delta m is an on-shell neutrino self-energy at p^2 = m_i^2.",
     "theta_phys_simplified": "F_os + th0"
   },
-  "theorem": "T5_audit_2606_17132_onshell_cancellation_and_hnl_asymmetry"
+  "theorem": "T5_illustration_of_2610_28744_and_proved_hnl_asymmetry"
 }

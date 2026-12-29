@@ -165,6 +165,11 @@ def validate_all_data(bundle: dict[str, dict[str, Any]], cpp: dict[str, float]) 
     assert mb["magnetic_dipole_diagonal_vanishes"] is True
     assert mb["electric_dipole_diagonal_vanishes"] is True
     assert mb["axial_anapole_diagonal_allowed"] is True
+    em = t2["arb_em_and_confusion_bounds"]
+    assert 3.0e-16 < em["bell2005_eq3_dirac_1TeV_m3_muB"]["mid"] < 4.0e-16
+    assert 280.0 < em["bell2006_R_mue"]["mid"] < 285.0
+    assert em["bell2006_eq23_over_bell2005_eq3_weakening_taue"]["mid"] > 1e5
+    assert em["bell2006_majorana_direction"] == "weaker_than_dirac_due_to_yukawa_suppressed_mass_contribution"
     cf = t2["confusion_theorem_and_z_decay"]
     assert cf["CnuB_NR_limit_beta0"] == 2
     assert cf["CnuB_UR_limit_beta1"] == 1
@@ -197,12 +202,14 @@ def validate_all_data(bundle: dict[str, dict[str, Any]], cpp: dict[str, float]) 
     for row in ci["bessel_and_phase_space_table"]:
         assert row["phase_space_matches_K1_over_z_plus_3K2_over_z2"] is True
 
-    # T5 checks
-    os_c = t5["onshell_mixing_cancellation"]
+    # T5 checks (Part 1 explicitly tagged as illustration, NOT proof/audit; Part 2 proved theorem)
+    os_c = t5["onshell_cancellation_illustration"]
+    assert os_c["status"] == "illustration_of_arXiv_2610_28744v1_not_a_proof"
     assert os_c["d_theta_phys_dmu"] == 0
     assert os_c["d_theta_phys_dQ"] == 0
-    b0 = t5["arb_B0_cancellation"]
-    assert b0["max_mu_cancellation_drift_upper"] < 1e-40
+    b0 = t5["arb_B0_log_identity_illustration"]
+    assert b0["status"] == "log_identity_illustration_not_a_loop_derivation"
+    assert b0["max_mu_log_shift_drift_upper"] < 1e-40
     assert b0["B0_p0_integral_overlaps_exact"] is True
     hnl = t5["hnl_decay_angular_asymmetry"]
     assert hnl["alpha_M_self_conjugate_or_summed"] == 0
@@ -227,6 +234,7 @@ def validate_all_data(bundle: dict[str, dict[str, Any]], cpp: dict[str, float]) 
     assert n_calc == audit["counts"]["checked_by_calculation"]
     assert n_man == audit["counts"]["manual_reading_only"]
     assert n_calc >= 7
+    assert n_man >= 12
 
     # Cross-check against zero-dependency ISO C++17 outputs
     def close(a: float, b: float, rtol: float = 1e-6, label: str = "") -> None:
@@ -385,7 +393,7 @@ def run_tamper_suite(bundle: dict[str, dict[str, Any]], cpp: dict[str, float]) -
         ("arb_low_dps", lambda: mutate_data(lambda b, c: b["results_t1.json"]["arb_scale_map"]["v_GeV"].update({"dps": 40}))),
         ("arb_negative_rad", lambda: mutate_data(lambda b, c: b["results_t1.json"]["arb_scale_map"]["v_GeV"].update({"rad": -1e-10}))),
         ("acb_analytic_false", lambda: mutate_data(lambda b, c: b["results_t4.json"]["certified_integrals_and_bounds"]["I_FD_integral"].update({"analytic": False}))),
-        ("acb_imag_not_zero", lambda: mutate_data(lambda b, c: b["results_t5.json"]["arb_B0_cancellation"]["onshell_mu_sweep"][0]["B0_fin_integral"].update({"imag_encloses_zero": False}))),
+        ("acb_imag_not_zero", lambda: mutate_data(lambda b, c: b["results_t5.json"]["arb_B0_log_identity_illustration"]["onshell_mu_sweep"][0]["B0_fin_integral"].update({"imag_encloses_zero": False}))),
         ("acb_analytic_missing", lambda: mutate_data(lambda b, c: b["results_t4.json"]["certified_integrals_and_bounds"]["bessel_and_phase_space_table"][0]["K1_core_integral"].pop("analytic"))),
     ])
 
@@ -401,8 +409,8 @@ def run_tamper_suite(bundle: dict[str, dict[str, Any]], cpp: dict[str, float]) -
         ("t3_klz_dev_inflated", lambda: mutate_data(lambda b, c: b["results_t3.json"]["multi_isotope_0vbb"].update({"KLZ_Table2_max_rel_dev_at_gA1p27": 0.25}))),
         ("t4_sphaleron_sm_wrong", lambda: mutate_data(lambda b, c: b["results_t4.json"]["sphaleron_conversion"].update({"c_sph_SM_Ng3_nH1": "8/23"}))),
         ("t4_mssm_sm_ratio_wrong", lambda: mutate_data(lambda b, c: b["results_t4.json"]["loop_functions_and_davidson_ibarra"].update({"MSSM_over_SM_leading_ratio": 1}))),
-        ("t5_dtheta_dmu_nonzero", lambda: mutate_data(lambda b, c: b["results_t5.json"]["onshell_mixing_cancellation"].update({"d_theta_phys_dmu": 1}))),
-        ("t5_b0_mu_drift_large", lambda: mutate_data(lambda b, c: b["results_t5.json"]["arb_B0_cancellation"].update({"max_mu_cancellation_drift_upper": 1e-10}))),
+        ("t5_dtheta_dmu_nonzero", lambda: mutate_data(lambda b, c: b["results_t5.json"]["onshell_cancellation_illustration"].update({"d_theta_phys_dmu": 1}))),
+        ("t5_b0_mu_drift_large", lambda: mutate_data(lambda b, c: b["results_t5.json"]["arb_B0_log_identity_illustration"].update({"max_mu_log_shift_drift_upper": 1e-10}))),
         ("t5_hnl_alphaM_nonzero", lambda: mutate_data(lambda b, c: b["results_t5.json"]["hnl_decay_angular_asymmetry"].update({"alpha_M_self_conjugate_or_summed": 1}))),
     ])
 
